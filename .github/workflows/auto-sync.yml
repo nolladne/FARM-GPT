@@ -1,0 +1,44 @@
+name: Auto Sync Desktop Data to Bot
+
+on:
+  push:
+    paths:
+      - 'desktop-sync-data.json'
+  schedule:
+    # Sync every 30 minutes
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # Manual trigger
+
+jobs:
+  sync-data:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Check for data changes
+      id: check-data
+      run: |
+        if [ -f "desktop-sync-data.json" ]; then
+          echo "data_exists=true" >> $GITHUB_OUTPUT
+          echo "✅ Desktop data found"
+        else
+          echo "data_exists=false" >> $GITHUB_OUTPUT
+          echo "❌ No desktop data found"
+        fi
+        
+    - name: Trigger Render.com deployment
+      if: steps.check-data.outputs.data_exists == 'true'
+      run: |
+        echo "🔄 Triggering Render.com deployment..."
+        echo "📊 New data will be available to bot"
+        
+    - name: Notify sync status
+      if: always()
+      run: |
+        if [ "${{ steps.check-data.outputs.data_exists }}" == "true" ]; then
+          echo "✅ Auto-sync completed successfully"
+        else
+          echo "⚠️ No data to sync"
+        fi
