@@ -1,0 +1,106 @@
+{
+  "name": "farm-gpt",
+  "version": "0.1.0",
+  "description": "Desktop app to manage multiple ChatGPT Team farms (Electron + SQLite)",
+  "main": "src/main/main.js",
+  "author": "",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "postinstall": "electron-builder install-app-deps",
+    "dev": "cross-env NODE_ENV=development electron .",
+    "start": "electron .",
+    "render": "node bot-only.js",
+    "build": "electron-builder -c.extraMetadata.main=src/main/main.js",
+    "build:win": "electron-builder --win --x64",
+    "build:win-simple": "electron-builder --win --x64 --config.npmRebuild=false",
+    "build:mac": "electron-builder --mac -c.extraMetadata.main=src/main/main.js",
+    "pack:win": "electron-packager . NOLLAND-FarmGPT --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/nolland-app.ico --ignore=node_modules/sqlite3/build/Release/obj --ignore=node_modules/sqlite3/build/Release/.deps"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "archiver": "^7.0.1",
+    "axios": "^1.11.0",
+    "csv-parse": "^5.5.6",
+    "date-fns": "^3.6.0",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.6.1",
+    "electron-store": "^10.1.0",
+    "fuse.js": "^7.1.0",
+    "nedb-promises": "^6.2.3",
+    "node-cron": "^3.0.3",
+    "node-html-parser": "^7.0.1",
+    "nodemailer": "^6.10.1",
+    "openai": "^4.104.0",
+    "puppeteer": "^24.17.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "sql.js": "^1.9.0",
+    "sqlite3": "^5.1.7",
+    "telegraf": "^4.15.6"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^30.0.9",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.nolland.farmgpt",
+    "productName": "NOLLAND FARM GPT",
+    "asar": true,
+    "icon": "assets/nolland-app.ico",
+    "files": [
+      "src/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/nolland-app.ico",
+      "artifactName": "NOLLAND-FarmGPT-${version}-${arch}.${ext}",
+      "publisherName": "NOLLAND SHOP",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NOLLAND FARM GPT",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "include": "assets/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "NOLLAND-FarmGPT-${version}-portable.exe"
+    }
+  }
+}
