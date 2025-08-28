@@ -1,2 +1,2 @@
-worker: node bot-only.js
+worker: node bot-auto-reload.js
 

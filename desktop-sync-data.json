@@ -1,0 +1,163 @@
+{
+  "timestamp": "2025-08-28T20:08:23.416Z",
+  "version": "1.0.0",
+  "data": {
+    "farms": [
+      {
+        "id": "GPT01L1",
+        "name": "GPT01L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT02L1",
+        "name": "GPT02L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT03L1",
+        "name": "GPT03L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT04L1",
+        "name": "GPT04L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT05L1",
+        "name": "GPT05L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT06L1",
+        "name": "GPT06L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT07L1",
+        "name": "GPT07L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT08L1",
+        "name": "GPT08L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT09L1",
+        "name": "GPT09L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT10L1",
+        "name": "GPT10L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT11L1",
+        "name": "GPT11L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT12L1",
+        "name": "GPT12L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT13L1",
+        "name": "GPT13L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT14L1",
+        "name": "GPT14L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT15L1",
+        "name": "GPT15L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT16L1",
+        "name": "GPT16L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT17L1",
+        "name": "GPT17L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT18L1",
+        "name": "GPT18L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT19L1",
+        "name": "GPT19L1",
+        "status": "active"
+      },
+      {
+        "id": "GPT20L1",
+        "name": "GPT20L1",
+        "status": "active"
+      }
+    ],
+    "users": [
+      {
+        "telegramId": "7698760173",
+        "name": "User 7698760173",
+        "role": "SELLER"
+      },
+      {
+        "telegramId": "7706260750",
+        "name": "User 7706260750",
+        "role": "SELLER"
+      }
+    ],
+    "roles": [
+      {
+        "name": "ADMIN",
+        "permissions": [
+          "farm:read",
+          "farm:write",
+          "user:read",
+          "user:write"
+        ]
+      },
+      {
+        "name": "SELLER",
+        "permissions": [
+          "farm:read:own",
+          "mail:read",
+          "mail:code"
+        ]
+      },
+      {
+        "name": "owner",
+        "permissions": [
+          "*"
+        ]
+      }
+    ],
+    "farmPermissions": [
+      {
+        "userId": "7698760173",
+        "farmId": "GPT01L1"
+      },
+      {
+        "userId": "7698760173",
+        "farmId": "GPT02L1"
+      },
+      {
+        "userId": "7698760173",
+        "farmId": "GPT03L1"
+      },
+      {
+        "userId": "7706260750",
+        "farmId": "GPT01L1"
+      }
+    ]
+  }
+}

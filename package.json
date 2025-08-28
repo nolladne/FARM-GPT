@@ -10,7 +10,7 @@
     "postinstall": "electron-builder install-app-deps",
     "dev": "cross-env NODE_ENV=development electron .",
     "start": "electron .",
-    "render": "node bot-only.js",
+    "render": "node bot-auto-reload.js",
     "build": "electron-builder -c.extraMetadata.main=src/main/main.js",
     "build:win": "electron-builder --win --x64",
     "build:win-simple": "electron-builder --win --x64 --config.npmRebuild=false",
